@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UtaKo — Unduh APK Terbaru</title>
+<style>
+  :root{
+    --bg:#fdf6ee;
+    --bg-soft:#f7f1e4;
+    --ink:#281e15;
+    --ink-soft:#5a4a40;
+    --yellow:#fcc234;
+    --yellow-dark:#f5b91f;
+    --white:#ffffff;
+    --accent:#de9f73;
+    --card-shadow:0 20px 40px rgba(40,30,21,0.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.45;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .shape{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.35;
+    z-index:0;
+  }
+  .shape.s1{width:700px;height:700px;background:#fdd280;top:-250px;left:-200px;opacity:0.3}
+  .shape.s2{width:600px;height:600px;background:#e8c86e;bottom:-200px;right:-150px;opacity:0.25}
+  .shape.s3{width:500px;height:500px;background:#f5b91f;top:20%;left:55%;opacity:0.15}
+  header{
+    position:relative;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 40px;
+  }
+  .lang{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid #d9d3cb;border-radius:14px;padding:6px 14px 6px 10px;
+    font-size:14px;font-weight:700;color:var(--ink);
+    background:#fffefe;
+  }
+  .lang b{color:#4a3c30}
+  .search{
+    position:relative;z-index:10;
+    width:230px;
+  }
+  .search input{
+    width:100%;background:#fff;border:1px solid #d9d3cb;border-radius:12px;padding:10px 14px 10px 40px;
+    font-size:14px;font-weight:700;color:var(--ink);
+  }
+  .search input::placeholder{color:#8c8477;font-weight:600}
+  .search::before{content:"Q";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:900;color:#7a6f64;z-index:2}
+  .search img{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;opacity:0.55}
+  .user{
+    display:flex;align-items:center;gap:12px;
+  }
+  .avatar{
+    width:40px;height:40px;border-radius:50%;background:#fdd280;display:flex;align-items:center;justify-content:center;
+    font-weight:900;color:#5a3e00;font-size:16px;box-shadow:0 6px 12px rgba(253,210,128,0.35);
+  }
+  .greeting{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-0.4px}
+  .hamburger{
+    width:26px;height:24px;position:relative;display:none;flex-direction:column;justify-content:center;gap:5px;
+  }
+  .hamburger span{display:block;height:3px;background:var(--ink);border-radius:2px}
+  main{position:relative;z-index:10;padding:0 40px 60px;max-width:1600px;margin:0 auto}
+  .hero{
+    position:relative;
+    display:flex;align-items:center;justify-content:space-between;
+    min-height:520px;padding-top:40px;
+    gap:60px;
+  }
+  .hero-text{max-width:640px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid #d9d3cb;border-radius:500px;padding:8px 16px;
+    font-size:14px;font-weight:800;color:var(--ink);margin-bottom:24px;
+  }
+  .badge b{color:#c48a1a}
+  h1{
+    font-size:clamp(40px,7vw,84px);font-weight:900;color:var(--ink);line-height:1.05;
+    letter-spacing:-0.5px;text-transform:uppercase;margin-bottom:14px;
+  }
+  h1 em{font-style:normal;color:#c48a1a}
+  .sub{
+    font-size:20px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:-0.3px;
+    margin-bottom:32px;
+  }
+  .character{
+    position:relative;width:520px;height:520px;min-width:300px;min-height:300px;
+    background:radial-gradient(600px 700px at 70% 30%,#fdd280,#fdf6ee 55%,#e6dcc3);
+    border-radius:46% 54% 44% 56%/48% 52% 48% 52%;
+    box-shadow:inset 0 0 120px rgba(40,30,21,0.06);
+  }
+  .character::after{
+    content:"";position:absolute;inset:14px;
+    background:radial-gradient(550px 600px at 65% 35%,#fef3cf,#f7e2a3);
+    border-radius:44% 56% 46% 54%/46% 54% 46% 54%;
+  }
+  .bee{
+    position:absolute;top:42%;left:44%;width:34px;height:34px;
+    background:linear-gradient(135deg,#c48a1a,#000 55%);border-radius:52% 48%;
+    box-shadow:0 8px 16px rgba(0,0,0,0.35);opacity:0.9;
+  }
+  .bee::before{content:"";position:absolute;top:6px;left:12px;width:10px;height:16px;background:#fff;border-radius:50%;opacity:0.9}
+  .bee::after{content:"";position:absolute;top:14px;left:18px;width:6px;height:6px;background:#222;border-radius:50%}
+  .hero-face{
+    position:absolute;inset:22%;
+    background:#fffefe;border-radius:50%;
+    box-shadow:0 0 0 8px #fff,0 20px 60px rgba(0,0,0,0.12);
+  }
+  .hair{
+    position:absolute;inset:-6%;
+    background:radial-gradient(circle at 50% 0,#6b5b4e,#4a3c30 55%,#281e15);
+    border-radius:50% 50% 45% 45%;
+    transform:rotate(-8deg);
+  }
+  .bangs{position:absolute;top:-18%;left:8%;right:8%;height:42%;
+    background:#4a3c30;border-radius:48% 48% 0 0;}
+  .eye{position:absolute;top:38%;width:22px;height:26px;background:#fff;border-radius:50%;
+    box-shadow:0 0 0 3px #5a4a40;}
+  .eye.l{left:30%} .eye.r{right:30%}
+  .pupil{position:absolute;inset:30%;background:#3d9bd9;border-radius:50%;transform:translateX(2px)}
+  .blush{position:absolute;top:60%;width:34px;height:18px;background:#f5b91f;border-radius:50%;opacity:0.55;filter:blur(8px)}
+  .blush.l{left:22%} .blush.r{right:22%}
+  .mouth{position:absolute;top:70%;left:48%;width:12px;height:6px;background:#5a3e00;border-radius:50%}
+  .hood{position:absolute;bottom:-8%;left:-10%;right:-10%;height:40%;
+    background:#fdd280;border-radius:0 0 30% 30%;box-shadow:inset 0 20px 40px rgba(0,0,0,0.08)}
+  .hood-stripe{position:absolute;top:12%;left:22%;right:22%;height:10px;background:#000;border-radius:6px}
+  .emblem{position:absolute;top:32%;left:50%;transform:translateX(-50%);width:22px;height:22px;background:#000;border-radius:50%;border:2px solid #fdd280}
+  .cards{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:48px 0;
+  }
+  .card{
+    background:#fff;border:1px solid #d9d3cb;border-radius:22px;
+    padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    min-height:220px;box-shadow:var(--card-shadow);
+  }
+  .card p{font-size:22px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:-0.4px;line-height:1.15}
+  .card p b{color:#c48a1a}
+  .actions{
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    display:flex;align-items:center;gap:10px;
+    background:var(--yellow);color:#5a3e00;border:none;border-radius:50px;
+    padding:14px 26px;font-size:16px;font-weight:900;cursor:pointer;
+    box-shadow:0 12px 24px rgba(252,194,52,0.35);text-decoration:none;
+  }
+  .btn:hover{background:var(--yellow-dark);transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;fill:#5a3e00}
+  footer{position:relative;z-index:10;text-align:center;padding:40px 20px;color:#8c8477;font-size:13px;letter-spacing:-0.2px}
+  @media(max-width:900px){
+    header{padding:20px}
+    .search{width:170px}
+    main{padding:0 20px 40px}
+    .hero{flex-direction:column;min-height:auto;gap:32px;text-align:center}
+    .hero-text{max-width:none}
+    h1{font-size:52px}
+    .character{width:420px;height:420px;margin:0 auto}
+    .cards{grid-template-columns:1fr}
+    .actions{justify-content:center}
+  }
+</style>
+</head>
+<body>
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <header>
+    <div class="lang"><span>ID</span><b>Bahasa Indonesia</b></div>
+    <div class="search"><input type="text" placeholder="Q Search"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a6f64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E"></div>
+    <div class="user"><div class="avatar">U</div><div class="greeting">Hi, liza</div></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="badge">Terbaru <b>v1.6.4</b></div>
+        <h1>Immerse in <em>Anime &amp; Manga</em></h1>
+        <div class="sub">Explore, Read and Enjoy</div>
+      </div>
+      <div class="character">
+        <div class="bee"></div>
+        <div class="hero-face"></div>
+        <div class="hair"></div>
+        <div class="bangs"></div>
+        <div class="eye l"></div><div class="eye r"></div>
+        <div class="pupil" style="left:33%;top:39%"></div>
+        <div class="pupil" style="right:30%;top:39%"></div>
+        <div class="blush l"></div><div class="blush r"></div>
+        <div class="mouth"></div>
+        <div class="hood"></div><div class="hood-stripe"></div><div class="emblem"></div>
+      </div>
+    </section>
+    <section class="cards">
+      <div class="card"><p>Explore, Read and <b>Enjoy</b></p></div>
+      <div class="card"><p>Stream Anime and <b>Enjoy</b></p></div>
+    </section>
+    <section class="actions">
+      <a class="btn" href="/v1/update/download?pkg=com.utako.app&os=android"><svg viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-7 7v6l-4-4 4-4z"/></svg>Let's Explore</a>
+      <a class="btn" href="/v1/update/download?pkg=com.utako.app&os=android"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 19c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2zm10-2h-4c0-1.1-.9-2-2-2h4c0 1.1.9 2 2 2z"/></svg>350 Chapters Read</a>
+      <a class="btn" href="/v1/update/download?pkg=com.utako.app&os=android"><svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 4.42L4.93 16.4 10.07 19l1.91-6.3L18.14 16l-5.28-1.76z"/></svg>120 Episodes</a>
+      <a class="btn" href="/v1/update/download?pkg=com.utako.app&os=android"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>Watch</a>
+    </section>
+  </main>
+  <footer>UtaKo &middot; Unduh APK terbaru untuk Android &middot; Sumber: <a href="https://github.com/nekotopup/utako-downloads" style="color:var(--ink);text-decoration:underline">GitHub Releases</a></footer>
+</body>
+</html>
