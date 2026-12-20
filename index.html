@@ -73,6 +73,47 @@
   .stat-label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
   .stat-icon{width:42px;height:42px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 8px 16px rgba(252,194,52,.35);flex:none}
   .stat-icon svg{width:20px;height:20px;fill:#4a3308}
+  /* Fullscreen warp overlay */
+  body.overlay-open{overflow:hidden}
+  .warp{
+    position:fixed;inset:0;z-index:999;display:grid;place-items:center;
+    background:
+      radial-gradient(900px 620px at 12% 8%,rgba(252,194,52,.32),transparent 60%),
+      radial-gradient(800px 620px at 88% 94%,rgba(196,138,26,.22),transparent 55%),
+      #faf5ec;
+    clip-path:circle(0 at var(--x,50%) var(--y,50%));
+    visibility:hidden;pointer-events:none;
+    transition:clip-path .55s cubic-bezier(.77,0,.18,1),visibility 0s linear .55s;
+  }
+  .warp.open{
+    visibility:visible;pointer-events:auto;
+    clip-path:circle(160vmax at var(--x,50%) var(--y,50%));
+    transition:clip-path .65s cubic-bezier(.77,0,.18,1),visibility 0s;
+  }
+  .warp-inner{
+    width:min(920px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;
+    text-align:center;opacity:0;transform:scale(.92) translateY(18px);filter:blur(8px);
+    transition:opacity .35s ease .18s,transform .45s cubic-bezier(.2,.9,.2,1) .15s,filter .4s ease .15s;
+  }
+  .warp.open .warp-inner{opacity:1;transform:none;filter:none}
+  .warp-close{
+    position:fixed;top:24px;right:24px;width:48px;height:48px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;
+    cursor:pointer;box-shadow:0 10px 24px rgba(40,30,21,.14);z-index:2;
+    transform:rotate(0) scale(.8);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.2,1) .25s,opacity .25s ease .25s,background .15s ease;
+  }
+  .warp.open .warp-close{transform:rotate(0) scale(1);opacity:1}
+  .warp-close:hover{background:var(--yellow);transform:rotate(90deg) scale(1.05)}
+  .warp-close svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+  .warp-kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .warp-kicker i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:block}
+  .warp h2{font-size:clamp(44px,8vw,108px);line-height:.93;font-weight:900;letter-spacing:-2px;text-transform:uppercase;margin-bottom:18px}
+  .warp h2 span{color:#c48a1a}
+  .warp p{font-size:16px;font-weight:700;color:#5a4a40;max-width:560px;margin:0 auto 30px}
+  .warp .btn{font-size:17px;padding:17px 34px}
+  .warp-meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:28px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .warp-meta b{display:block;font-size:18px;color:var(--ink);letter-spacing:-.4px;text-transform:none}
+  .warp-art{width:min(360px,78vw);margin:0 auto 8px;display:block;filter:drop-shadow(0 18px 28px rgba(40,30,21,.14))}
   footer{max-width:1460px;margin:0 auto;padding:24px 48px 44px;position:relative;z-index:1;color:var(--muted);font-size:12px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   footer a{color:var(--ink);font-weight:800}
   @media(max-width:1000px){
@@ -110,7 +151,7 @@
         <h1>Immerse in<br>Anime <span class="accent">&amp;</span><br>Manga</h1>
         <p class="sub">Explore, Read, and Enjoy</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/v1/update/download?pkg=com.utako.app&os=android">
+          <a class="btn btn-primary js-download" href="/v1/update/download?pkg=com.utako.app&os=android">
             <svg viewBox="0 0 24 24"><path d="M12 16l-4-4h2.5V4h3v8H16l-4 4zm-7 4h14v-2H5v2z"/></svg>
             Download APK
           </a>
@@ -128,7 +169,7 @@
     <section class="showcase">
       <div class="feature">
         <h2>Explore, Read, and <b>Enjoy</b></h2>
-        <a class="btn btn-primary" href="/v1/update/download?pkg=com.utako.app&os=android">Let's Explore</a>
+        <a class="btn btn-primary js-download" href="/v1/update/download?pkg=com.utako.app&os=android">Let's Explore</a>
       </div>
       <div class="stats">
         <div class="stat">
@@ -142,7 +183,7 @@
       </div>
       <div class="feature">
         <h2>Stream Anime and <b>Enjoy</b></h2>
-        <a class="btn btn-primary" href="/v1/update/download?pkg=com.utako.app&os=android">
+        <a class="btn btn-primary js-download" href="/v1/update/download?pkg=com.utako.app&os=android">
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           Watch
         </a>
@@ -154,5 +195,62 @@
     <span><a href="https://github.com/nekotopup/utako-downloads/releases" target="_blank" rel="noopener">GitHub Releases</a></span>
   </footer>
 </div>
+<div class="warp" id="warp" role="dialog" aria-modal="true" aria-labelledby="warp-title" aria-hidden="true">
+  <button class="warp-close" id="warpClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="warp-inner">
+    <img class="warp-art" src="assets/hero.png" alt="" width="360" height="474">
+    <div class="warp-kicker"><i></i>UtaKo for Android</div>
+    <h2 id="warp-title">Get the <span>APK</span></h2>
+    <p>Versi terbaru UtaKo untuk Android. Unduh, izinkan install dari sumber ini, lalu siap dipakai.</p>
+    <a class="btn btn-primary" id="warpDownload" href="/v1/update/download?pkg=com.utako.app&os=android">
+      <svg viewBox="0 0 24 24"><path d="M12 16l-4-4h2.5V4h3v8H16l-4 4zm-7 4h14v-2H5v2z"/></svg>
+      Download APK
+    </a>
+    <div class="warp-meta">
+      <span><b>Android 7+</b>Minimum OS</span>
+      <span><b>Signed</b>Official build</span>
+      <span><b>Free</b>No Play Store</span>
+    </div>
+  </div>
+</div>
+<script>
+  (function(){
+    var warp = document.getElementById('warp');
+    var closeBtn = document.getElementById('warpClose');
+    var opener = null;
+    function open(e){
+      var x = e.clientX, y = e.clientY;
+      if(!x && !y && e.currentTarget){
+        var r = e.currentTarget.getBoundingClientRect();
+        x = r.left + r.width / 2; y = r.top + r.height / 2;
+      }
+      warp.style.setProperty('--x', x + 'px');
+      warp.style.setProperty('--y', y + 'px');
+      warp.classList.add('open');
+      warp.setAttribute('aria-hidden','false');
+      document.body.classList.add('overlay-open');
+      opener = e.currentTarget || null;
+    }
+    function close(){
+      warp.classList.remove('open');
+      warp.setAttribute('aria-hidden','true');
+      document.body.classList.remove('overlay-open');
+      if(opener && opener.focus) opener.focus();
+    }
+    document.querySelectorAll('.js-download').forEach(function(el){
+      el.addEventListener('click', function(e){
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        open(e);
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && warp.classList.contains('open')) close();
+    });
+  })();
+</script>
 </body>
 </html>
