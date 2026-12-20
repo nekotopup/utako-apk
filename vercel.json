@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/v1/update/download", "destination": "/api/download" }
+  ]
+}
